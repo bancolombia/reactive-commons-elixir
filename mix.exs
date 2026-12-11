@@ -36,6 +36,21 @@ defmodule ReactiveCommons.MixProject do
     "Domain driven async abstractions like Domain Event Bus, Event subscriptions/emit, Async Command handling and Async Req/Reply."
   end
 
+  def cli do
+    [
+      preferred_envs: [
+        credo: :test,
+        dialyzer: :test,
+        sobelow: :test,
+        coveralls: :test,
+        "coveralls.post": :test,
+        "coveralls.html": :test,
+        "coveralls.github": :test,
+        "coveralls.lcov": :test
+      ]
+    ]
+  end
+
   # Run "mix help compile.app" to learn about applications.
   def application do
     [
@@ -47,18 +62,19 @@ defmodule ReactiveCommons.MixProject do
   defp deps do
     [
       {:poison, "~> 6.0 or ~> 5.0"},
-      {:amqp, "~> 4.1 or ~> 3.3"},
+      {:amqp, "~> 4.3 or ~> 3.3"},
       {:uuid, "~> 1.1"},
-      {:telemetry, "~> 1.3"},
+      {:telemetry, "~> 1.4"},
       {:opentelemetry_reactive_commons, "~> 1.0", optional: true},
-      {:jason, "~> 1.2 or ~> 1.3 or ~> 1.4"},
+      {:jason, "~> 1.4"},
       # Documentation
-      {:ex_doc, ">= 0.0.0", only: [:dev, :test], runtime: false},
+      {:ex_doc, "~> 0.40", only: [:dev, :test], runtime: false},
       # Tests and Analysis
-      {:sobelow, "~> 0.14", [only: [:dev, :test]]},
+      {:sobelow, "~> 0.19", [only: [:dev, :test]]},
       {:mock, "~> 0.3", [only: [:dev, :test]]},
+      {:meck, "~> 1.2", [only: [:dev, :test], override: true]},
       {:excoveralls, "~> 0.18", [only: [:dev, :test]]},
-      {:git_hooks, "~> 0.8", [only: [:dev, :test], runtime: false]},
+      {:git_hooks, "~> 0.9", [only: [:dev, :test], runtime: false]},
       {:credo, "~> 1.7", [only: [:dev, :test], runtime: false]},
       {:dialyxir, "~> 1.4", [only: [:dev, :test], runtime: false]}
     ]
