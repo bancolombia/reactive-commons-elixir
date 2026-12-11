@@ -35,7 +35,8 @@ defmodule QueueListenerTest do
       queue_name = "some-custom-queue"
       prefetch_count = 15
 
-      with_mock MessageContext, [:passthrough], prefetch_count: fn ^broker -> prefetch_count end do
+      with_mock MessageContext, [:passthrough],
+        prefetch_count: fn ^broker -> prefetch_count end do
         result = QueueListener.initial_state(%{broker: broker, queue_name: queue_name}, table)
 
         expected_state = %{
